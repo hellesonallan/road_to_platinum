@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/entities/trophy.dart';
@@ -42,6 +43,7 @@ class TrophyCard extends StatelessWidget {
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        onTap: () => context.push('/game/${trophy.gameId}/trophy/${trophy.id}'),
         leading: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

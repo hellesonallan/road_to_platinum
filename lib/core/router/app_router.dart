@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import '../../features/game_search/presentation/screens/game_search_screen.dart';
+import '../../features/trophy_detail/presentation/screens/trophy_detail_screen.dart';
 import '../../features/trophy_list/presentation/screens/trophy_list_screen.dart';
 import '../widgets/placeholder_screen.dart';
 
@@ -44,7 +45,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final gameId = state.pathParameters['gameId']!;
         final trophyId = state.pathParameters['trophyId']!;
-        return PlaceholderScreen(name: 'Troféu $trophyId · $gameId');
+        return TrophyDetailScreen(gameId: gameId, trophyId: trophyId);
       },
     ),
   ],
