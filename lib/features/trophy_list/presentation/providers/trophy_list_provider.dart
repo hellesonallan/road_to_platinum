@@ -1,19 +1,23 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../database/database_provider.dart';
 import '../../data/datasources/trophy_local_datasource.dart';
 import '../../data/repositories/trophy_repository_impl.dart';
 import '../../domain/usecases/get_trophies_usecase.dart';
 import '../../domain/usecases/toggle_trophy_usecase.dart';
 import 'trophy_list_state.dart';
 
-final _datasource = TrophyLocalDatasource();
-
 final trophyListProvider =
     StateNotifierProvider.family<TrophyListNotifier, TrophyListState, String>(
-  (ref, gameId) => TrophyListNotifier(
-    gameId: gameId,
-    getTrophies: GetTrophiesUsecase(TrophyRepositoryImpl(_datasource)),
-    toggleTrophy: ToggleTrophyUsecase(TrophyRepositoryImpl(_datasource)),
-  ),
+  (ref, gameId) {
+    final db = ref.watch(databaseProvider);
+    final datasource = TrophyLocalDatasource(db);
+    final repository = TrophyRepositoryImpl(datasource);
+    return TrophyListNotifier(
+      gameId: gameId,
+      getTrophies: GetTrophiesUsecase(repository),
+      toggleTrophy: ToggleTrophyUsecase(repository),
+    );
+  },
 );
 
 class TrophyListNotifier extends StateNotifier<TrophyListState> {

@@ -1,8 +1,12 @@
+import 'package:drift/drift.dart';
+import '../../../../database/app_database.dart';
 import '../../domain/entities/trophy.dart';
 import '../models/trophy_model.dart';
 
 class TrophyLocalDatasource {
-  final Map<String, bool> _progress = {};
+  final AppDatabase _db;
+
+  TrophyLocalDatasource(this._db);
 
   static const _trophies = [
     {
@@ -13,7 +17,6 @@ class TrophyLocalDatasource {
       'type': 'platinum',
       'is_missable': false,
       'is_hidden': false,
-      'is_completed': false,
       'hint': 'Obtido automaticamente ao terminar a história.',
       'order_index': 0,
     },
@@ -25,7 +28,6 @@ class TrophyLocalDatasource {
       'type': 'gold',
       'is_missable': false,
       'is_hidden': false,
-      'is_completed': false,
       'hint': null,
       'order_index': 1,
     },
@@ -37,7 +39,6 @@ class TrophyLocalDatasource {
       'type': 'silver',
       'is_missable': false,
       'is_hidden': false,
-      'is_completed': false,
       'hint': 'Use o mapa para rastrear as relíquias restantes.',
       'order_index': 2,
     },
@@ -49,7 +50,6 @@ class TrophyLocalDatasource {
       'type': 'silver',
       'is_missable': false,
       'is_hidden': false,
-      'is_completed': false,
       'hint': null,
       'order_index': 3,
     },
@@ -61,7 +61,6 @@ class TrophyLocalDatasource {
       'type': 'bronze',
       'is_missable': true,
       'is_hidden': false,
-      'is_completed': false,
       'hint': 'Fale com Atreus sempre que o ícone aparecer.',
       'order_index': 4,
     },
@@ -73,16 +72,19 @@ class TrophyLocalDatasource {
       'type': 'bronze',
       'is_missable': false,
       'is_hidden': false,
-      'is_completed': false,
       'hint': 'Foque em uma arma e farme os materiais necessários.',
       'order_index': 5,
     },
   ];
 
   Future<List<TrophyModel>> getTrophiesByGame(String gameId) async {
+    // Busca progresso salvo no banco
+    final progress = await _db.getProgressByGame(gameId);
+    final progressMap = {for (final p in progress) p.trophyId: p.isCompleted};
+
     final filtered = _trophies.where((t) => t['game_id'] == gameId).map((t) {
       final map = Map<String, dynamic>.from(t);
-      map['is_completed'] = _progress[map['id'] as String] ?? false;
+      map['is_completed'] = progressMap[map['id'] as String] ?? false;
       return TrophyModel.fromMap(map);
     }).toList();
 
@@ -98,6 +100,19 @@ class TrophyLocalDatasource {
   }
 
   Future<void> toggleTrophy(String trophyId, bool completed) async {
-    _progress[trophyId] = completed;
+    await _db.upsertProgress(ProgressTableCompanion(
+      trophyId: Value(trophyId),
+      gameId: Value(_getGameIdForTrophy(trophyId)),
+      isCompleted: Value(completed),
+      updatedAt: Value(DateTime.now()),
+    ));
+  }
+
+  String _getGameIdForTrophy(String trophyId) {
+    final trophy = _trophies.firstWhere(
+      (t) => t['id'] == trophyId,
+      orElse: () => {'game_id': ''},
+    );
+    return trophy['game_id'] as String;
   }
 }
