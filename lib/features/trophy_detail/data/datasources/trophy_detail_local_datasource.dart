@@ -1,0 +1,130 @@
+import '../models/trophy_detail_model.dart';
+
+class TrophyDetailLocalDatasource {
+  static const _details = [
+    {
+      'id': 'gow-r-1',
+      'game_id': 'gow-ragnarok',
+      'name': 'Pai dos Anos',
+      'description': 'Complete o jogo em qualquer dificuldade.',
+      'type': 'platinum',
+      'is_missable': false,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Obtido automaticamente ao terminar a história principal.',
+      'steps': [
+        'Jogue o jogo normalmente seguindo a história principal.',
+        'Todos os outros troféus da história são obtidos automaticamente.',
+        'Após a cena final, o troféu de Platina será desbloqueado.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+    {
+      'id': 'gow-r-2',
+      'game_id': 'gow-ragnarok',
+      'name': 'Fim de uma Era',
+      'description': 'Derrote Garm.',
+      'type': 'gold',
+      'is_missable': false,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Troféu de história, impossível de perder.',
+      'steps': [
+        'Progrida na história principal até chegar a Helheim.',
+        'Siga os objetivos até encontrar Garm.',
+        'Derrote Garm no combate. Use ataques rúnicos quando disponíveis.',
+        'O troféu é concedido automaticamente após a vitória.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+    {
+      'id': 'gow-r-3',
+      'game_id': 'gow-ragnarok',
+      'name': 'Caçador de Relíquias',
+      'description': 'Encontre todas as relíquias.',
+      'type': 'silver',
+      'is_missable': false,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Use o mapa para verificar relíquias restantes por região.',
+      'steps': [
+        'Explore cada reino com atenção aos baús e áreas escondidas.',
+        'Abra o mapa e verifique a porcentagem de exploração de cada região.',
+        'Relíquias aparecem como ícones dourados no mapa após serem reveladas.',
+        'Colete todas as relíquias nos 9 reinos para desbloquear o troféu.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+    {
+      'id': 'gow-r-4',
+      'game_id': 'gow-ragnarok',
+      'name': 'O Caminho Menos Percorrido',
+      'description': 'Explore todos os reinos.',
+      'type': 'silver',
+      'is_missable': false,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Alguns reinos só ficam disponíveis após avançar na história.',
+      'steps': [
+        'Progrida na história para desbloquear acesso a todos os reinos.',
+        'Visite cada um dos 9 reinos ao menos uma vez.',
+        'Os reinos são: Midgard, Alfheim, Svartalfheim, Vanaheim, Niflheim, Muspelheim, Asgard, Jotunheim e Helheim.',
+        'O troféu é concedido ao visitar o último reino disponível.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+    {
+      'id': 'gow-r-5',
+      'game_id': 'gow-ragnarok',
+      'name': 'Palavras de um Pai',
+      'description': 'Encontre todas as falas de Kratos com Atreus.',
+      'type': 'bronze',
+      'is_missable': true,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Sempre interaja com Atreus quando o ícone de diálogo aparecer.',
+      'steps': [
+        'Durante toda a jornada, fique atento ao ícone de diálogo acima de Atreus.',
+        'Sempre que o ícone aparecer, interaja com Atreus antes de avançar.',
+        'Não pule cutscenes que envolvam diálogos opcionais.',
+        'Se perder alguma fala, não é possível recuperar sem reiniciar o jogo.',
+        'Recomendado: consulte um guia completo de falas antes de iniciar.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+    {
+      'id': 'gow-r-6',
+      'game_id': 'gow-ragnarok',
+      'name': 'Mestre Ferreiro',
+      'description': 'Melhore qualquer arma ao máximo.',
+      'type': 'bronze',
+      'is_missable': false,
+      'is_hidden': false,
+      'is_completed': false,
+      'hint': 'Foque recursos em uma única arma para alcançar o nível máximo.',
+      'steps': [
+        'Escolha uma arma para focar: Machado Leviatã ou Lâminas do Caos.',
+        'Colete recursos derrotando inimigos e explorando baús.',
+        'Visite Brok ou Sindri para realizar as melhorias.',
+        'Continue melhorando a arma até atingir o nível máximo disponível.',
+        'O troféu é concedido ao completar a última melhoria.',
+      ],
+      'video_url': null,
+      'image_url': null,
+    },
+  ];
+
+  Future<TrophyDetailModel?> getTrophyDetail(String trophyId) async {
+    final map = _details.cast<Map<String, dynamic>>().firstWhere(
+          (d) => d['id'] == trophyId,
+          orElse: () => {},
+        );
+    if (map.isEmpty) return null;
+    return TrophyDetailModel.fromMap(map);
+  }
+}
