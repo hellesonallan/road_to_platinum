@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
+import '../../features/game_search/presentation/screens/game_search_screen.dart';
 import '../widgets/placeholder_screen.dart';
 
-// Nomes das rotas — use sempre estas constantes no lugar de strings soltas
 class AppRoutes {
   AppRoutes._();
 
@@ -13,23 +13,17 @@ class AppRoutes {
 }
 
 final appRouter = GoRouter(
-  initialLocation: AppRoutes.home,
-  debugLogDiagnostics:
-      true, // mostra navegação no terminal — remover em produção
+  initialLocation: AppRoutes.search,
+  debugLogDiagnostics: true,
   routes: [
-    // Home — jogos em andamento
     GoRoute(
       path: AppRoutes.home,
       builder: (context, state) => const PlaceholderScreen(name: 'Home'),
     ),
-
-    // Busca de jogos
     GoRoute(
       path: AppRoutes.search,
-      builder: (context, state) => const PlaceholderScreen(name: 'Busca'),
+      builder: (context, state) => const GameSearchScreen(),
     ),
-
-    // Roadmap do jogo
     GoRoute(
       path: AppRoutes.roadmap,
       builder: (context, state) {
@@ -37,8 +31,6 @@ final appRouter = GoRouter(
         return PlaceholderScreen(name: 'Roadmap · $gameId');
       },
     ),
-
-    // Lista de troféus
     GoRoute(
       path: AppRoutes.trophyList,
       builder: (context, state) {
@@ -46,8 +38,6 @@ final appRouter = GoRouter(
         return PlaceholderScreen(name: 'Troféus · $gameId');
       },
     ),
-
-    // Detalhe do troféu
     GoRoute(
       path: AppRoutes.trophy,
       builder: (context, state) {
