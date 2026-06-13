@@ -1,7 +1,9 @@
 import 'package:go_router/go_router.dart';
 import '../../features/game_search/presentation/screens/game_search_screen.dart';
+import '../../features/progress/presentation/screens/home_screen.dart';
 import '../../features/trophy_detail/presentation/screens/trophy_detail_screen.dart';
 import '../../features/trophy_list/presentation/screens/trophy_list_screen.dart';
+import '../widgets/app_shell.dart';
 import '../widgets/placeholder_screen.dart';
 
 class AppRoutes {
@@ -15,16 +17,21 @@ class AppRoutes {
 }
 
 final appRouter = GoRouter(
-  initialLocation: AppRoutes.search,
+  initialLocation: AppRoutes.home,
   debugLogDiagnostics: true,
   routes: [
-    GoRoute(
-      path: AppRoutes.home,
-      builder: (context, state) => const PlaceholderScreen(name: 'Home'),
-    ),
-    GoRoute(
-      path: AppRoutes.search,
-      builder: (context, state) => const GameSearchScreen(),
+    ShellRoute(
+      builder: (context, state, child) => AppShell(child: child),
+      routes: [
+        GoRoute(
+          path: AppRoutes.home,
+          builder: (context, state) => const HomeScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.search,
+          builder: (context, state) => const GameSearchScreen(),
+        ),
+      ],
     ),
     GoRoute(
       path: AppRoutes.roadmap,
